@@ -26,7 +26,7 @@ type Order struct{
 	Price uint64
 	Quantity uint64
 	Side Side
-	Type OrderType
+	Type OrderType``
 	Timestamp int64
 
 	Prev *Order
