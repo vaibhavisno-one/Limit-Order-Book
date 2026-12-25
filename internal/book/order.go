@@ -1,71 +1,28 @@
-package book
+ //this bok package is a single threaded limit order book and matching engine
 
-import (
-	"sync"
-)
+ package book
 
-type Side Uint8
+ type Side uint8
 
-const (
-	Buy Side  = iota
-	Sell
-)
-
-type OrderType Uint8
-
-const (
-	Limit OrderType = iota
-	Market
-	Cancle
-)
-
-
-type Order struct{
-	Id uint64
-	UserId uint64
-	Price uint64
-	Quantity uint64
-	Side Side
-	Type OrderType``
-	Timestamp int64
-
-	Prev *Order
-	Next *Order
-	Level *PriceLevel
-
-}
-
-
-func (o *Order) Reset(){
-	o.Id = 0
-	o.UserId = 0
-	o.Price = 0
-	o.Quantity = 0
-	o.Side = 0
-	o.Type = 0
-	o.Timestamp = 0
-	
-	o.Prev = nil
-	o.Next = nil
-	o.Level = nil
-}
+ const (
+	 Buy Side= iota
+	 Sell
+ )
+ // Order is one order adn also a node to its price level
+ type Order struct{
+	 Id, UserId uint64
+	 Side Side
+	 Price int64 
+	 Qty int64
 
 
 
-var orderPool=sync.Pool{
-	New: func() interface{}{
-		return &Order{}
-	},
-}
-
-
-
-func AcquireOrder() *Order{
-	return orderPool.Get().(*Order)
-}
-
-
-func ReleaseOrder(o *Order){
-	o.Reset()
-	orderPool.Put(o)
-}
+	 prev,next *Order
+	 level *Pricelevel
+ }
+// this the trade structure how data related to it will be accepted
+ type Trade struct{
+	 MarketId, TakerId uint64
+	 Price int64
+	 Qty in64
+ }
